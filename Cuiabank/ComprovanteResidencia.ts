@@ -11,31 +11,15 @@ export class ComprovanteResidencia{
         this._dataValidade = dataValidade;
     }
 
-    get nomeTitular(): string{
-        return this._nomeTitular;
-    }
+    get nomeTitular(): string{return this._nomeTitular;}
+    set nomeTitula(nome: string){this._nomeTitular = nome;}
 
-    set nomeTitula(nome: string){
-        this._nomeTitular = nome;
-    }
+    get endereco(): string{return this._endereco;}
+    set endereco(endereco: string){this._endereco = endereco;}
 
-    get endereco(): string{
-        return this._endereco;
-    }
+    get codigoEmissora(): number{return this._codigoEmissora;}
+    set codigoEmissora(codigo: number){this._codigoEmissora = codigo;}
 
-    set endereco(endereco: string){
-        this._endereco = endereco;
-    }
-
-    get codigoEmissora(): number{
-        return this._codigoEmissora;
-    }
-    
-    set codigoEmissora(codigo: number){
-        this._codigoEmissora = codigo;
-    }
-
-    get dataValidade(): Date{
-        return this._dataValidade;
-    }
+    get dataValidade(): Date{return this._dataValidade;}
+    set dataValidade(data: Date){this._dataValidade = data;}
 }

@@ -23,4 +23,11 @@ export class ContaPessoaFisica extends Conta implements IValidaTitular<Pessoa>{
         }
         return false; 
     }
+
+    get usuario(): Pessoa{
+        return this._usuario;
+    }
+    set usuario(usuario: Pessoa){
+        this._usuario = usuario;
+    }
 }

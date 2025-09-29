@@ -30,7 +30,6 @@ export abstract class Conta{
         if(valor > this._saldo){ //caso o valor solicitado seja maior que o disponível na conta, será retornado um erro
             throw new Error("Valor de saque indisponível");
         }
-
         this._saldo -= valor;
         console.log(`Seu saque no valor de ${valor} foi realizado com sucesso. ${this._saldo}\n`);
     }

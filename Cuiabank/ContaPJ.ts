@@ -15,7 +15,6 @@ export class ContaPJ extends Conta implements IValidaTitular<Socios>{
                 throw new Error(`Comprovante de residência do sócio ${socios[i].nome} é inválido.`);
             }
         }
-
         this._socios = [];
         //Array.prototype.push.apply(this._socios, socios);
         this._socios.push(...socios);
@@ -30,6 +29,11 @@ export class ContaPJ extends Conta implements IValidaTitular<Socios>{
         }
         return false; 
     }
-
     
+    get cnpj(): string{
+        return this._cnpj;
+    }
+    set cnpj(cnpj: string){
+        this._cnpj = cnpj;
+    }
 }
