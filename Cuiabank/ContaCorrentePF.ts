@@ -1,0 +1,62 @@
+import { ContaPF } from "./ContaPF";
+import { Pessoa } from "./Pessoa";
+
+export class ContaCorrentePJ extends ContaPF{
+    private _limiteSaque: number;
+    private _fatura: number;
+
+    constructor(agencia: number, conta: number, banco: number, saldo: number, usuario: Pessoa){
+        super(agencia, conta, banco, saldo, usuario);
+        this._limiteSaque = 1200; //1200 reais acima do valor em conta
+        this._fatura = 0;
+    }
+
+    public depositar(valor: number): void {
+        this.saldo += valor;
+
+        if(this.saldo <= 0){
+            this._fatura = this.saldo;
+        }
+        else if(this.saldo > 0){
+            this._fatura = 0;
+        }
+    }
+
+    //função para realizar saques na conta
+    public saque(valor: number): void{
+        let saquePermitido = this.saldo + this._limiteSaque;
+
+        if(valor > saquePermitido){
+            throw new Error("Valor de saque indisponível");
+        } else if((-1*this.saldo) == this._limiteSaque){
+            throw new Error("Você atingiu atingiu o limite de saque permitido");
+        }
+
+        if(this.saldo >= 0){
+            this.saldo -= valor;
+        }
+        else{
+            this.saldo += valor;
+            if(this.saldo > 0){this.saldo *= -1;} // caso resulte em um valor positivo
+        }
+        if(this.saldo < 0){
+            this._fatura = this.saldo;
+        }
+        console.log(`Seu saque no valor de ${valor} foi realizado com sucesso. ${this.saldo}\n`);
+    }
+
+    public verFatura(): number{
+        return this._fatura;
+    }
+}
+
+
+/*
+1200 limite
+200 valor em conta
+
+1 - saque permitido inicialmente = 1200 + 200;
+2 - saque = 1000
+3 - saldo em conta = -800
+4 - saque permitio no final = 1200 + (- 800); (ou seja, apenas 400);
+ */

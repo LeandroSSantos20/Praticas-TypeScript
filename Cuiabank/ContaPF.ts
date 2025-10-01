@@ -3,7 +3,7 @@ import { IValidaTitular } from "./IValidaTitular";
 import { Conta } from "./Conta";
 import { ComprovanteResidencia } from "./ComprovanteResidencia";
 
-export class ContaPessoaFisica extends Conta implements IValidaTitular<Pessoa>{
+export class ContaPF extends Conta implements IValidaTitular<Pessoa>{
     private _usuario: Pessoa;
     
     constructor(agencia: number, conta: number, banco: number, saldo: number, usuario: Pessoa){

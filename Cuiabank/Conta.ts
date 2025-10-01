@@ -22,7 +22,7 @@ export abstract class Conta{
 
     //função para realizar depositos na conta
     depositar(valor: number): void{
-        this._saldo = valor;
+        this._saldo += valor;
     }
 
     //função para realizar saques na conta
@@ -36,5 +36,13 @@ export abstract class Conta{
 
     verSaldo(): void{
        console.log(`Seu saldo atual: R$${this._saldo}`);
+    }
+
+    get saldo(): number{
+        return this._saldo;
+    }
+
+    set saldo(saldo: number){
+        this._saldo = saldo;
     }
 }
