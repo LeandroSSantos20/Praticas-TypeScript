@@ -52,11 +52,11 @@ export class ContaCorrentePJ extends ContaPJ{
 
 
 /*
-1200 limite
-200 valor em conta
+Limite = 1200
+Valor em conta = 200
 
-1 - saque permitido inicialmente = 1200 + 200;
-2 - saque = 1000
-3 - saldo em conta = -800
-4 - saque permitio no final = 1200 + (- 800); (ou seja, apenas 400);
+1 - Saque permitido inicialmente = 1200 + 200;
+2 - Saque = 1000
+3 - Saldo em conta = -800
+4 - Saque permitio no final = 1200 + (- 800); (ou seja, apenas 400);
  */
